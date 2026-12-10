@@ -468,3 +468,11 @@ html[data-ios] .ios-testlink a { display: inline-flex; align-items: center; gap:
 .ios-testlink a svg { width: 18px; height: 18px; }
 .ios-testlink a:hover { filter: brightness(1.08); }
 @media print { .ios-testlink { display: none !important; } }
+
+/* kiritish maydonlari mavzu rangida (brauzerning standart kulrang foni chiqmasin) */
+html[data-ios] .xfx-row { background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; gap: 6px; padding: 4px; }
+html[data-ios] .xfx-row .xw-fx { color: var(--ios-label2); border-right-color: var(--ios-sep); }
+html[data-ios] .xfx-row .xfx-input, html[data-ios] .xfx-row .xfx-input:disabled { background: transparent; color: var(--ios-label); -webkit-text-fill-color: var(--ios-label); opacity: 1; }
+html[data-ios] .xfx-row .nav-btn { border-radius: 9px; }
+html[data-ios] :is(.xfmt-row, .xsrt-ctrl) :is(input, select) { background: var(--ios-fill2); color: var(--ios-label); border-color: var(--ios-sep); }
+html[data-ios] .xi-bar input { background: transparent; color: #222; }

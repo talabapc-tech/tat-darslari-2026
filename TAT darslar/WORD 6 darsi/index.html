@@ -2455,6 +2455,14 @@ html[data-ios] .ios-testlink a { display: inline-flex; align-items: center; gap:
 .ios-testlink a svg { width: 18px; height: 18px; }
 .ios-testlink a:hover { filter: brightness(1.08); }
 @media print { .ios-testlink { display: none !important; } }
+
+/* kiritish maydonlari mavzu rangida (brauzerning standart kulrang foni chiqmasin) */
+html[data-ios] .xfx-row { background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; gap: 6px; padding: 4px; }
+html[data-ios] .xfx-row .xw-fx { color: var(--ios-label2); border-right-color: var(--ios-sep); }
+html[data-ios] .xfx-row .xfx-input, html[data-ios] .xfx-row .xfx-input:disabled { background: transparent; color: var(--ios-label); -webkit-text-fill-color: var(--ios-label); opacity: 1; }
+html[data-ios] .xfx-row .nav-btn { border-radius: 9px; }
+html[data-ios] :is(.xfmt-row, .xsrt-ctrl) :is(input, select) { background: var(--ios-fill2); color: var(--ios-label); border-color: var(--ios-sep); }
+html[data-ios] .xi-bar input { background: transparent; color: #222; }
 </style>
 <script>window.TAT_IOS = {"num": "Word amaliyoti", "title": "MS Word amaliy mashg‘ulotlari (6 ta dars)", "back": "../index.html"};
 /* TAT darslari: iOS qatlami (rejim, navigatsiya paneli, katta sarlavha, bo'limlar varag'i).
@@ -3005,6 +3013,105 @@ html[data-ios] .ios-testlink a { display: inline-flex; align-items: center; gap:
     if (document.querySelector('script[src*="_next/"]')) window.addEventListener('load', function () { setTimeout(start, 500); });
     else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
+  })();
+
+  /* ---------- o'qilmaydigan ranglarni tuzatish (ikkala rejimda) ----------
+     Matn fonidan ajralmasa (kontrast < 2.8), tusi saqlanib to'qroq yoki ochroq qilinadi. Dinamik o'zgarishlar ham tekshiriladi. */
+  (function () {
+    var cx, cache = {}, queue = [], timer = 0;
+    function parse(s) {
+      if (cache[s]) return cache[s];
+      if (!cx) cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      cx.clearRect(0, 0, 1, 1); cx.fillStyle = 'rgba(0,0,0,0)'; cx.fillStyle = s; cx.fillRect(0, 0, 1, 1);
+      var p = cx.getImageData(0, 0, 1, 1).data;
+      return (cache[s] = { r: p[0], g: p[1], b: p[2], a: p[3] / 255 });
+    }
+    function over(a, b) { return { r: a.r * a.a + b.r * (1 - a.a), g: a.g * a.a + b.g * (1 - a.a), b: a.b * a.a + b.b * (1 - a.a), a: 1 }; }
+    function light(c) {
+      function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+    }
+    function contrast(a, b) { var x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function backOf(n) {
+      var stack = [];
+      while (n && n.nodeType === 1) {
+        var cs = getComputedStyle(n), g = cs.backgroundImage;
+        if (/url\(/.test(g)) return null;
+        if (/gradient/.test(g)) {
+          var cols = (g.match(/(rgba?|color|oklch|oklab)\([^()]*\)/g) || []).map(parse).filter(function (c) { return c.a > 0.5; });
+          if (cols.length) {
+            var avg = { r: 0, g: 0, b: 0, a: 1 };
+            cols.forEach(function (c) { avg.r += c.r / cols.length; avg.g += c.g / cols.length; avg.b += c.b / cols.length; });
+            stack.push(avg); break;
+          }
+        }
+        var bg = parse(cs.backgroundColor);
+        if (bg.a > 0) { stack.push(bg); if (bg.a >= 0.99) break; }
+        n = n.parentElement;
+      }
+      var acc = d.getAttribute('data-theme') === 'dark' ? { r: 0, g: 0, b: 0, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+      for (var i = stack.length - 1; i >= 0; i--) acc = over(stack[i], acc);
+      return acc;
+    }
+    function shade(fg, bg) {
+      var to = light(bg) > 0.3 ? 0 : 255, c = fg, i;
+      for (i = 1; i <= 20; i++) {
+        var k = i / 20;
+        c = { r: fg.r + (to - fg.r) * k, g: fg.g + (to - fg.g) * k, b: fg.b + (to - fg.b) * k };
+        if (contrast(c, bg) >= 4.5) break;
+      }
+      return 'rgb(' + Math.round(c.r) + ',' + Math.round(c.g) + ',' + Math.round(c.b) + ')';
+    }
+    function restore(e) {
+      if (!e.__lc) return;
+      if (e.__lc[0]) e.style.setProperty('color', e.__lc[0], e.__lc[1]); else e.style.removeProperty('color');
+      e.style.removeProperty('-webkit-text-fill-color');
+      e.__lc = null;
+    }
+    function check(e) {
+      var field = /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
+      if (field && /checkbox|radio|range|color|file|hidden/.test(e.type)) return;
+      if (!field) {
+        var has = false, k;
+        for (k = 0; k < e.childNodes.length; k++) if (e.childNodes[k].nodeType === 3 && /[A-Za-z0-9À-ӿ]/.test(e.childNodes[k].nodeValue)) { has = true; break; }
+        if (!has) return;
+      }
+      if (e.closest('svg, #ios-lcover, #ios-cover, script, style, noscript, button:disabled')) return;
+      var cs = getComputedStyle(e);
+      if (cs.webkitTextFillColor && parse(cs.webkitTextFillColor).a === 0) return;  // gradientli matn
+      var bg = backOf(e);
+      if (!bg) return;
+      var fg = over(parse(cs.color), bg), ratio = contrast(fg, bg);
+      if (ratio >= 2.8) return;
+      var sat = Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b);
+      if (ratio >= 2.2 && light(fg) > 0.85 && sat > 80) return;  // rangli tugmadagi oq yozuv
+      e.__lc = [e.style.getPropertyValue('color'), e.style.getPropertyPriority('color')];
+      var col = shade(fg, bg);
+      e.style.setProperty('color', col, 'important');
+      if (field) e.style.setProperty('-webkit-text-fill-color', col, 'important');
+    }
+    function pass(root) {
+      if (!root || !root.isConnected) return;
+      var all = [root].concat(Array.prototype.slice.call(root.getElementsByTagName('*')));
+      all.forEach(restore);
+      all.forEach(check);
+    }
+    function flush() {
+      timer = 0;
+      var q = queue; queue = [];
+      if (q.indexOf(document.body) >= 0 || q.length > 40) { pass(document.body); return; }
+      q.forEach(pass);
+    }
+    function later(n) { if (queue.indexOf(n) < 0) queue.push(n); if (!timer) timer = setTimeout(flush, 250); }
+    function start() {
+      if (!document.body) return;
+      pass(document.body);
+      if (!window.MutationObserver) return;
+      new MutationObserver(function (list) { list.forEach(function (m) { if (m.target.nodeType === 1) later(m.target); }); })
+        .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'disabled'] });
+      new MutationObserver(function () { setTimeout(function () { pass(document.body); }, 350); }).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    window.addEventListener('load', function () { setTimeout(start, 500); setTimeout(function () { pass(document.body); }, 1800); });
   })();
 })();
 </script>
