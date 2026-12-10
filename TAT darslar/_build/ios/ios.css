@@ -380,3 +380,20 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 @media print {
   #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
 }
+
+/* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
+html[data-ios-gate] body > *:not(#ios-nav):not(#ios-head):not(.ios-dim):not(.ios-menu):not(.ios-sheet) { display: none !important; }
+html[data-ios] [data-ios-hid] { display: none !important; }
+html[data-ios-test] .ios-back { display: none !important; }
+html[data-ios-test] body { overflow: auto !important; }
+#ios-who-form { margin: 14px 0 6px; padding: 18px; background: var(--ios-card); border-radius: var(--ios-radius); box-shadow: var(--ios-shadow); display: grid; gap: 12px; max-width: 520px; font-family: var(--ios-font); }
+#ios-who-form p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ios-label2); }
+#ios-who-form label { display: grid; gap: 5px; }
+#ios-who-form label span { font-size: 13px; font-weight: 600; color: var(--ios-label2); }
+#ios-who-form input { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 10px; padding: 11px 12px; outline: none; width: 100%; box-sizing: border-box; }
+#ios-who-form input:focus { border-color: var(--ios-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-blue) 25%, transparent); }
+#ios-who-form button { font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--ios-blue); border: 0; border-radius: 12px; padding: 13px; cursor: pointer; }
+#ios-who-form button:active { opacity: 0.6; }
+#ios-who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 10px 0 4px; font-family: var(--ios-font); font-size: 15px; color: var(--ios-label2); }
+#ios-who b { color: var(--ios-label); font-weight: 600; }
+#ios-who span { padding: 2px 10px; border-radius: 999px; background: var(--ios-fill); }

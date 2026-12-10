@@ -21,8 +21,18 @@
       "permanent": false
     },
     {
+      "source": "/1-test",
+      "destination": "/TAT%20darslar/1.%20Axborot/offline/1-dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/2-dars",
       "destination": "/TAT%20darslar/2.%20Sanoq%20sistemalari/offline/2-dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/2-test",
+      "destination": "/TAT%20darslar/2.%20Sanoq%20sistemalari/offline/2-dars.html?test",
       "permanent": false
     },
     {
@@ -31,8 +41,18 @@
       "permanent": false
     },
     {
+      "source": "/3-test",
+      "destination": "/TAT%20darslar/3.%20Avtomatlashtirish/offline/3-dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/4-dars",
       "destination": "/TAT%20darslar/4-dars/offline/4-dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/4-test",
+      "destination": "/TAT%20darslar/4-dars/offline/4-dars.html?test",
       "permanent": false
     },
     {
@@ -42,7 +62,7 @@
     },
     {
       "source": "/5-test",
-      "destination": "/TAT%20darslar/5.%20Kompyuter%20va%20uning%20qurilmalari/test-5.html",
+      "destination": "/TAT%20darslar/5.%20Kompyuter%20va%20uning%20qurilmalari/test-5.html?test",
       "permanent": false
     },
     {
@@ -52,7 +72,7 @@
     },
     {
       "source": "/6-test",
-      "destination": "/TAT%20darslar/6.%20Windows%20operatsion%20tizimi/test.html",
+      "destination": "/TAT%20darslar/6.%20Windows%20operatsion%20tizimi/test.html?test",
       "permanent": false
     },
     {
@@ -62,12 +82,17 @@
     },
     {
       "source": "/7-test",
-      "destination": "/TAT%20darslar/7.%20Fayllar%20va%20arxivlash/test.html",
+      "destination": "/TAT%20darslar/7.%20Fayllar%20va%20arxivlash/test.html?test",
       "permanent": false
     },
     {
       "source": "/8-dars",
       "destination": "/TAT%20darslar/8.%20MS%20Office%20va%20Word/dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/8-test",
+      "destination": "/TAT%20darslar/8.%20MS%20Office%20va%20Word/office.html?test",
       "permanent": false
     },
     {
@@ -86,8 +111,18 @@
       "permanent": false
     },
     {
+      "source": "/11-test",
+      "destination": "/TAT%20darslar/11.%20Rasmlar,%20shakllar,%20WordArt%20va%20kolontitul/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/12-dars",
       "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/12-dars.%20Tanishuv/12-dars%20-%20variantlar%20%28talabaga%29.html",
+      "permanent": false
+    },
+    {
+      "source": "/12-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/12-dars.%20Tanishuv/dars.html?test",
       "permanent": false
     },
     {
@@ -96,8 +131,18 @@
       "permanent": false
     },
     {
+      "source": "/13-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/13-dars.%20Formatlash/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/14-dars",
       "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/14-dars.%20Sodda%20formulalar/14-dars%20-%20variantlar%20%28talabaga%29.html",
+      "permanent": false
+    },
+    {
+      "source": "/14-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/14-dars.%20Sodda%20formulalar/dars.html?test",
       "permanent": false
     },
     {
@@ -106,8 +151,18 @@
       "permanent": false
     },
     {
+      "source": "/15-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/15-dars.%20Funksiyalar/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/16-dars",
       "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/16-dars.%20Filtr%20va%20saralash/16-dars%20-%20variantlar%20%28talabaga%29.html",
+      "permanent": false
+    },
+    {
+      "source": "/16-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/16-dars.%20Filtr%20va%20saralash/dars.html?test",
       "permanent": false
     },
     {
@@ -116,8 +171,18 @@
       "permanent": false
     },
     {
+      "source": "/17-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/17-dars.%20Diagrammalar/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/18-dars",
       "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/18-dars.%20Yakuniy%20ish/18-dars%20-%20variantlar%20%28talabaga%29.html",
+      "permanent": false
+    },
+    {
+      "source": "/18-test",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/18-dars.%20Yakuniy%20ish/dars.html?test",
       "permanent": false
     },
     {
@@ -131,8 +196,18 @@
       "permanent": false
     },
     {
+      "source": "/19-test",
+      "destination": "/TAT%20darslar/19.%20Chop%20etish/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/20-dars",
       "destination": "/TAT%20darslar/20.%20Skanerlash%20va%20PDF/dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/20-test",
+      "destination": "/TAT%20darslar/20.%20Skanerlash%20va%20PDF/dars.html?test",
       "permanent": false
     },
     {
@@ -141,8 +216,18 @@
       "permanent": false
     },
     {
+      "source": "/21-test",
+      "destination": "/TAT%20darslar/21.%20PowerPoint%201/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/22-dars",
       "destination": "/TAT%20darslar/22.%20PowerPoint%202/dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/22-test",
+      "destination": "/TAT%20darslar/22.%20PowerPoint%202/dars.html?test",
       "permanent": false
     },
     {
@@ -151,13 +236,28 @@
       "permanent": false
     },
     {
+      "source": "/23-test",
+      "destination": "/TAT%20darslar/23.%20PowerPoint%203/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/24-dars",
       "destination": "/TAT%20darslar/24.%20Chrome%20va%20Telegram/dars.html",
       "permanent": false
     },
     {
+      "source": "/24-test",
+      "destination": "/TAT%20darslar/24.%20Chrome%20va%20Telegram/dars.html?test",
+      "permanent": false
+    },
+    {
       "source": "/25-dars",
       "destination": "/TAT%20darslar/25.%20Sun%27iy%20intellekt/dars.html",
+      "permanent": false
+    },
+    {
+      "source": "/25-test",
+      "destination": "/TAT%20darslar/25.%20Sun%27iy%20intellekt/dars.html?test",
       "permanent": false
     },
     {
@@ -192,7 +292,7 @@
     },
     {
       "source": "/10-test",
-      "destination": "/TAT%20darslar/10.%20MS%20Word%20tezkor%20tugmalari%20va%20sichqoncha%20amallari/test.html",
+      "destination": "/TAT%20darslar/10.%20MS%20Word%20tezkor%20tugmalari%20va%20sichqoncha%20amallari/test.html?test",
       "permanent": false
     },
     {

@@ -18,23 +18,24 @@ from ios import inject  # noqa: E402
 
 # yo'l (TAT darslar/ ga nisbatan) -> (kichik yozuv, katta sarlavha, qo'shimcha sozlamalar)
 # noFix: sahifaning o'z kunduzgi palitrasi bor (1-5), ios.js rang tuzatgichi ishlamaydi
+# test: ?test rejimida ko'rsatiladigan test bo'limi tanlovchisi (True: butun sahifa test); testClick: avval bosiladigan tab
 # pal: eski palitra nomi, ios.css shu nom bo'yicha o'zgaruvchilarni iOS tokenlariga bog'laydi
 PAGES = {
-    "1. Axborot/offline/1-dars.html": ("1-dars", "Axborot haqida tushuncha", {"noFix": True}),
-    "2. Sanoq sistemalari/offline/2-dars.html": ("2-dars", "Sanoq sistemalari va xavfsizlik", {"noFix": True}),
-    "3. Avtomatlashtirish/offline/3-dars.html": ("3-dars", "Tibbiyotda ishchi o‘rinlarini avtomatlashtirish", {"noFix": True}),
-    "4-dars/offline/4-dars.html": ("4-dars", "Klaviatura va sichqoncha asoslari", {"noFix": True}),
+    "1. Axborot/offline/1-dars.html": ("1-dars", "Axborot haqida tushuncha", {"noFix": True, "test": "main > :first-child", "testClick": "#tab-quiz-btn"}),
+    "2. Sanoq sistemalari/offline/2-dars.html": ("2-dars", "Sanoq sistemalari va xavfsizlik", {"noFix": True, "test": "main > :first-child", "testClick": "#tab-quiz-btn"}),
+    "3. Avtomatlashtirish/offline/3-dars.html": ("3-dars", "Tibbiyotda ishchi o‘rinlarini avtomatlashtirish", {"noFix": True, "test": "main > :first-child", "testClick": "#tab-quiz-btn"}),
+    "4-dars/offline/4-dars.html": ("4-dars", "Klaviatura va sichqoncha asoslari", {"noFix": True, "test": "main > :first-child", "testClick": "text:Bilimni sinash"}),
     "5. Kompyuter va uning qurilmalari/dars.html": ("5-dars", "Kompyuter va uning qurilmalari", {"noFix": True, "pal": "slate"}),
-    "5. Kompyuter va uning qurilmalari/test-5.html": ("5-dars testi", "Kompyuter va uning qurilmalari", {"back": "dars.html", "backLabel": "5-dars", "pal": "slate"}),
+    "5. Kompyuter va uning qurilmalari/test-5.html": ("5-dars testi", "Kompyuter va uning qurilmalari", {"back": "dars.html", "backLabel": "5-dars", "pal": "slate", "test": True}),
     "6. Windows operatsion tizimi/dars.html": ("6-dars", "Windows operatsion tizimi va unda ishlash asoslari", {}),
-    "6. Windows operatsion tizimi/test.html": ("6-dars testi", "Windows operatsion tizimi", {"back": "dars.html", "backLabel": "6-dars"}),
+    "6. Windows operatsion tizimi/test.html": ("6-dars testi", "Windows operatsion tizimi", {"back": "dars.html", "backLabel": "6-dars", "test": True}),
     "7. Fayllar va arxivlash/dars.html": ("7-dars", "Fayllar, papkalar va arxivlash", {}),
-    "7. Fayllar va arxivlash/test.html": ("7-dars testi", "Fayllar, papkalar va arxivlash", {"back": "dars.html", "backLabel": "7-dars"}),
-    "8. MS Office va Word/office.html": ("8-dars", "Microsoft Office dasturlari", {}),
+    "7. Fayllar va arxivlash/test.html": ("7-dars testi", "Fayllar, papkalar va arxivlash", {"back": "dars.html", "backLabel": "7-dars", "test": True}),
+    "8. MS Office va Word/office.html": ("8-dars", "Microsoft Office dasturlari", {"test": "#sec-quiz"}),
     "8. MS Office va Word/dars.html": ("8-dars", "Word matn muharriri bilan tanishuv", {}),
     "9. Matn kiritish va rasmiy hujjatlar/dars.html": ("9-dars", "Word’da matn kiritish va rasmiy hujjat talablari", {}),
     "10. MS Word tezkor tugmalari va sichqoncha amallari/dars.html": ("10-dars", "Word: tezkor klavishlar va sichqoncha amallari", {}),
-    "10. MS Word tezkor tugmalari va sichqoncha amallari/test.html": ("10-dars testi", "Tezkor klavishlar va sichqoncha", {"back": "dars.html", "backLabel": "10-dars"}),
+    "10. MS Word tezkor tugmalari va sichqoncha amallari/test.html": ("10-dars testi", "Tezkor klavishlar va sichqoncha", {"back": "dars.html", "backLabel": "10-dars", "test": True}),
     "Avtomatlashtirish sistemalari testi/index.html": ("Test tayyorgarlik", "Avtomatlashtirish sistemalari", {}),
     "Avtomatlashtirish sistemalari testi/shpargalka.html": ("Shpargalka", "Avtomatlashtirish sistemalari", {"back": "index.html", "backLabel": "Test"}),
 }

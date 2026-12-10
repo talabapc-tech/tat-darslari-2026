@@ -80,7 +80,7 @@ def build(n):
         head = make_head(mod.TITLE, mod.DESC, getattr(mod, "COVER", COVER_GRID))
     out = head + "\n" + css + "\n</head>\n" + body
     title = re.sub(r"^\d+-Dars:\s*", "", re.search(r"<title>(.*?) — Tibbiyotda", out).group(1))
-    out = inject(out, num=f"{n}-dars", title=title, back="../../index.html")
+    out = inject(out, num=f"{n}-dars", title=title, back="../../index.html", test="#sec-train")
     (folder / "images").mkdir(parents=True, exist_ok=True)
     (folder / "dars.html").write_text(out, encoding="utf-8", newline="\n")
     (folder / "images" / "excel.svg").write_text(LOGO, encoding="utf-8")

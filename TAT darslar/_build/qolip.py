@@ -303,4 +303,4 @@ def build_page(L):
            icon13=ico(L["icon"], 13, 2.5), badge=e(L["badge"]), hero_title=L["hero_title"], hero_desc=L["hero_desc"],
            chips=chips, secs=secs, quiz_sec=quiz_sec, quiz_js=quiz_js, js=JS)
     # iOS qatlami: kun/tun rejimi, katta sarlavha, navigatsiya paneli (_build/ios)
-    return inject(page, num="%d-dars" % L["n"], title=L["title"], back="../index.html")
+    return inject(page, num="%d-dars" % L["n"], title=L["title"], back="../index.html", test="#sec-quiz")

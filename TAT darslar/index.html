@@ -3082,5 +3082,53 @@
       draw();
     })();
   </script>
+  <!-- Test havolasini nusxalash (faqat o'qituvchi rejimida): /N-test -> dars sahifasining "faqat test" rejimi -->
+  <style>
+    .test-copy { display: none; position: absolute; left: 14px; bottom: 14px; z-index: 6; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(20, 184, 166, 0.45); background: rgba(13, 148, 136, 0.92); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+    .test-copy:hover { background: #0d9488; }
+    .test-copy:active { transform: scale(0.97); }
+    .test-copy.done { background: #16a34a; border-color: #16a34a; }
+    html[data-role="teacher"] .test-copy { display: inline-flex; }
+    html[data-role="teacher"] .taskello-card-wrapper.has-test-copy .folder-stat-right { padding-left: 9.5rem; }
+  </style>
+  <script>
+    (function () {
+      var TESTS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
+      var SITE = 'https://tat-darslari-2026.vercel.app';
+      var ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      function lessonNo(href) {
+        var h = decodeURI(href || '');
+        if (/office\.html/.test(h)) return 8;
+        var m = h.match(/\/(\d+)-dars\./) || h.match(/^\.\/(\d+)[.-]/);
+        var n = m ? parseInt(m[1], 10) : 0;
+        return n === 8 ? 0 : n;  // 8-dars testi office.html sahifasida
+      }
+      function copy(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } finally { t.remove(); }
+        return Promise.resolve();
+      }
+      var base = /\.vercel\.app$/.test(location.hostname) ? location.origin : SITE;
+      document.querySelectorAll('#cards-container .taskello-card-wrapper').forEach(function (w) {
+        var a = w.querySelector('a.taskello-card'), n = lessonNo(a && a.getAttribute('href')) || (w.getAttribute('data-kmr-id') === '3' ? 3 : 0);  // 3-dars kartasi JS orqali ochiladi
+        if (TESTS.indexOf(n) < 0 || w.querySelector('.test-copy')) return;
+        var url = base + '/' + n + '-test';
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'test-copy'; b.title = url;
+        b.innerHTML = ICON + '<span>Test havolasi</span>';
+        b.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          copy(url).then(function () {
+            b.classList.add('done'); b.querySelector('span').textContent = 'Nusxalandi';
+            setTimeout(function () { b.classList.remove('done'); b.querySelector('span').textContent = 'Test havolasi'; }, 1800);
+          }, function () { window.prompt('Test havolasi:', url); });
+        });
+        w.classList.add('has-test-copy');
+        w.appendChild(b);
+      });
+    })();
+  </script>
 </body>
 </html>

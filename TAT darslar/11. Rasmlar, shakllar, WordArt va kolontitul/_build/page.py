@@ -639,4 +639,4 @@ def build_page():
     page = head + extra + theme + nav + sections + (tail % (TEXNIKUM, js))
     sys.path.insert(0, os.path.join(TAT, '_build', 'ios'))
     from ios import inject
-    return inject(page, num='11-dars', title='Word’da rasmlar, shakllar, WordArt va kolontitul', back='../index.html')
+    return inject(page, num='11-dars', title='Word’da rasmlar, shakllar, WordArt va kolontitul', back='../index.html', test='#sec-train')
