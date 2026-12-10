@@ -242,7 +242,7 @@
       for (var i = 0; i < kids.length; i++) {
         var s = kids[i];
         if (s === n || /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(s.tagName) ||
-            s.matches('#ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet')) continue;
+            s.matches('#ios-cover, #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet')) continue;
         s.setAttribute('data-ios-hid', '');
       }
     }
@@ -278,12 +278,27 @@
       p(dt.getDate()) + '.' + p(dt.getMonth() + 1) + '.' + dt.getFullYear() + ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes()) + '</span>');
     head.appendChild(w);
   }
+  /* dars kartasining ranglari (mundarija bilan bir xil): muqovaning chap paneli */
+  var COLORS = { 1: ['#38bdf8', '#2563eb'], 2: ['#c084fc', '#7c3aed'], 3: ['#34d399', '#0d9488'], 4: ['#22d3ee', '#0284c7'],
+    5: ['#fb923c', '#ea580c'], 6: ['#818cf8', '#4f46e5'], 7: ['#fbbf24', '#d97706'], 8: ['#f472b6', '#db2777'],
+    9: ['#2dd4bf', '#0f766e'], 10: ['#38bdf8', '#0284c7'], 11: ['#a3e635', '#4d7c0f'], 12: ['#4ade80', '#107c41'],
+    13: ['#2dd4bf', '#0f766e'], 14: ['#a3e635', '#4d7c0f'], 15: ['#facc15', '#a16207'], 16: ['#fb923c', '#c2410c'],
+    17: ['#38bdf8', '#0369a1'], 18: ['#f472b6', '#be185d'], 19: ['#38bdf8', '#0369a1'], 20: ['#34d399', '#047857'],
+    21: ['#fb923c', '#c2410c'], 22: ['#fb923c', '#c2410c'], 23: ['#fb923c', '#c2410c'], 24: ['#60a5fa', '#1d4ed8'],
+    25: ['#a78bfa', '#6d28d9'] };
+  var OY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
   function testMode(head) {
     if (who) { showWho(head); return; }  // nav qayta qurilganda
+    if (document.getElementById('ios-cover')) return;
     var saved = {}; try { saved = JSON.parse(localStorage.getItem(WHO) || '{}') || {}; } catch (e) {}
+    var m = String(C.num || '').match(/^(\d+)/), col = (m && COLORS[+m[1]]) || ['#38bdf8', '#0369a1'], dt = new Date();
+    /* "Ikki qism" muqovasi: chapda dars rangida katta mavzu, o'ngda ism va guruh formasi */
+    var cv = el('div', { id: 'ios-cover', role: 'dialog', 'aria-label': 'Testga kirish', style: '--tc:' + col[0] + ';--tc2:' + col[1] });
+    cv.innerHTML = '<div class="ios-cv-l"><p class="ios-cv-cap">' + esc(testTitle()) + '</p><h2>' + esc(C.title || testTitle()) + '</h2>' +
+      '<p class="ios-cv-date">' + dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil</p></div>' +
+      '<div class="ios-cv-r"><h3>Testga kirish</h3><p>Ism-familiya va guruhingizni yozing. Ular natija bilan birga ko‘rinib turadi.</p></div>';
     var f = el('form', { id: 'ios-who-form', autocomplete: 'on' });
-    f.innerHTML = '<p>Testni boshlash uchun ism-familiyangiz va guruhingizni kiriting. Ular natija bilan birga ko‘rinib turadi.</p>' +
-      '<label><span>Ism va familiya</span><input name="ism" required minlength="3" maxlength="60" autocomplete="name" placeholder="Masalan: Aliyev Vali"></label>' +
+    f.innerHTML = '<label><span>Ism va familiya</span><input name="ism" required minlength="3" maxlength="60" autocomplete="name" placeholder="Masalan: Aliyev Vali"></label>' +
       '<label><span>Guruh</span><input name="guruh" required maxlength="12" list="ios-guruhlar" autocomplete="off" placeholder="Masalan: 26-02"></label>' +
       '<datalist id="ios-guruhlar">' + GROUPS.map(function (g) { return '<option value="' + g + '">'; }).join('') + '</datalist>' +
       '<button type="submit">Testni boshlash</button>';
@@ -295,12 +310,13 @@
       if (ism.length < 3 || !g) return;
       who = { ism: ism, guruh: g };
       try { localStorage.setItem(WHO, JSON.stringify(who)); } catch (er) {}
-      f.remove();
-      showWho(head);
+      cv.remove();
+      showWho(document.getElementById('ios-head') || head);
       window.scrollTo(0, 0);
       openGate();
     });
-    head.appendChild(f);
+    cv.querySelector('.ios-cv-r').appendChild(f);
+    document.body.appendChild(cv);
     if (tStarted) return;
     tStarted = true;
     if (C.test === true) { hideLinks(); tReady = true; }

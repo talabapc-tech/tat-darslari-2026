@@ -382,18 +382,33 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 }
 
 /* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
-html[data-ios-gate] body > *:not(#ios-nav):not(#ios-head):not(.ios-dim):not(.ios-menu):not(.ios-sheet) { display: none !important; }
+html[data-ios-gate] body > *:not(#ios-cover):not(#ios-nav):not(#ios-head):not(.ios-dim):not(.ios-menu):not(.ios-sheet) { display: none !important; }
 html[data-ios] [data-ios-hid] { display: none !important; }
 html[data-ios-test] .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
-#ios-who-form { margin: 14px 0 6px; padding: 18px; background: var(--ios-card); border-radius: var(--ios-radius); box-shadow: var(--ios-shadow); display: grid; gap: 12px; max-width: 520px; font-family: var(--ios-font); }
-#ios-who-form p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ios-label2); }
+/* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
+#ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
+#ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+#ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
+#ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+#ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
+#ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
+#ios-cover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
+#ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
 #ios-who-form label span { font-size: 13px; font-weight: 600; color: var(--ios-label2); }
-#ios-who-form input { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 10px; padding: 11px 12px; outline: none; width: 100%; box-sizing: border-box; }
-#ios-who-form input:focus { border-color: var(--ios-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-blue) 25%, transparent); }
-#ios-who-form button { font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--ios-blue); border: 0; border-radius: 12px; padding: 13px; cursor: pointer; }
+#ios-who-form input { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
+#ios-who-form input:focus { border-color: var(--tc2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
+#ios-who-form button { font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px; cursor: pointer; margin-top: 4px; }
+#ios-who-form button:hover { filter: brightness(1.08); }
 #ios-who-form button:active { opacity: 0.6; }
+@media (max-width: 760px) {
+  #ios-cover { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  #ios-cover .ios-cv-l { min-height: 42vh; min-height: 42dvh; }
+  #ios-cover h2 { font-size: clamp(30px, 8.6vw, 44px); }
+  #ios-cover .ios-cv-r { justify-content: flex-start; }
+}
 #ios-who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 10px 0 4px; font-family: var(--ios-font); font-size: 15px; color: var(--ios-label2); }
 #ios-who b { color: var(--ios-label); font-weight: 600; }
 #ios-who span { padding: 2px 10px; border-radius: 999px; background: var(--ios-fill); }
