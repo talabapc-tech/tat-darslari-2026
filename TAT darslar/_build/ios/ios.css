@@ -30,7 +30,7 @@ html[data-ios] {
   --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI Variable Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ios-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ios-radius: 14px;
-  --ios-wrap: 980px;
+  --ios-wrap: min(1800px, 94vw);
 
   /* eski o'zgaruvchilar iOS tokenlariga bog'lanadi */
   --bg-page: var(--ios-bg);
@@ -130,6 +130,11 @@ html[data-ios] code {
   border-radius: 6px; padding: 0.06rem 0.38rem;
 }
 html[data-ios] .container { max-width: var(--ios-wrap); }
+/* keng ekranda sahifa chetlargacha boradi, ozgina joy qoladi */
+@media screen {
+  html[data-ios] .max-w-7xl, html[data-ios] main.wrap, html[data-ios] div.wrap { max-width: var(--ios-wrap); }
+  html[data-ios] .section-desc { max-width: none; }
+}
 
 /* ---------- eski bosh qismlar yashiriladi: faqat katta sarlavha qoladi ---------- */
 html[data-ios] #splash, html[data-ios] .splash-overlay, html[data-ios] #tat-topic-cover,
@@ -450,3 +455,6 @@ html[data-ios-test] body { overflow: auto !important; }
   #ios-lcover h2 { font-size: clamp(32px, 9vw, 46px); }
   #ios-lcover::after { background: linear-gradient(0deg, rgba(7,9,14,.85) 0%, rgba(7,9,14,.3) 55%, rgba(7,9,14,0) 100%); }
 }
+
+/* emoji o'rnidagi SVG belgilar */
+svg.ios-em { display: inline-block !important; width: 1em !important; height: 1em !important; flex: none; vertical-align: -0.125em; margin: 0; }
