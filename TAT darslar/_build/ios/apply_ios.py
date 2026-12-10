@@ -25,7 +25,7 @@ PAGES = {
     "2. Sanoq sistemalari/offline/2-dars.html": ("2-dars", "Sanoq sistemalari va xavfsizlik", {"noFix": True, "test": "main > :first-child", "testClick": "#tab-quiz-btn"}),
     "3. Avtomatlashtirish/offline/3-dars.html": ("3-dars", "Tibbiyotda ishchi o‘rinlarini avtomatlashtirish", {"noFix": True, "test": "main > :first-child", "testClick": "#tab-quiz-btn"}),
     "4-dars/offline/4-dars.html": ("4-dars", "Klaviatura va sichqoncha asoslari", {"noFix": True, "test": "main > :first-child", "testClick": "text:Bilimni sinash"}),
-    "5. Kompyuter va uning qurilmalari/dars.html": ("5-dars", "Kompyuter va uning qurilmalari", {"noFix": True, "pal": "slate"}),
+    "5. Kompyuter va uning qurilmalari/dars.html": ("5-dars", "Kompyuter va uning qurilmalari", {"noFix": True, "pal": "slate", "testBox": ".quiz-container", "testPage": "test-5.html"}),
     "5. Kompyuter va uning qurilmalari/test-5.html": ("5-dars testi", "Kompyuter va uning qurilmalari", {"back": "dars.html", "backLabel": "5-dars", "pal": "slate", "test": True}),
     "6. Windows operatsion tizimi/dars.html": ("6-dars", "Windows operatsion tizimi va unda ishlash asoslari", {}),
     "6. Windows operatsion tizimi/test.html": ("6-dars testi", "Windows operatsion tizimi", {"back": "dars.html", "backLabel": "6-dars", "test": True}),

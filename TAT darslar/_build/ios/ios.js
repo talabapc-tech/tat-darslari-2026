@@ -221,6 +221,7 @@
     window.addEventListener('resize', align);
     window.addEventListener('load', align);
     if (TEST) testMode(head || nav);
+    else testLink();
     fix();
   }
 
@@ -256,6 +257,42 @@
     tReady = true;
     openGate();
   }
+  /* ---------- dars ichidagi test o'rniga alohida test sahifasiga havola ---------- */
+  function testCard() {
+    var href = C.testPage || (location.pathname + '?test');
+    return el('div', { 'class': 'ios-testlink' },
+      '<div><strong>Test alohida sahifada</strong><span>Savollar yangi sahifada ochiladi.</span></div>' +
+      '<a href="' + esc(href) + '">Testni boshlash<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></a>');
+  }
+  var tabWatch = false;
+  function testLink() {
+    if (C.testClick) { watchTab(); return; }  // Next.js darslari (1-4): test alohida tab
+    var sel = C.testBox || (typeof C.test === 'string' ? C.test : null);
+    var box = sel && document.querySelector(sel);
+    if (!box || box.hasAttribute('data-ios-tl')) return;
+    box.setAttribute('data-ios-tl', '');
+    box.appendChild(testCard());
+  }
+  function watchTab() {
+    function sync() {
+      var btn = tabBtn(), main = document.querySelector('main');
+      if (!btn || !main) return;
+      var on = btn.classList.contains('text-white'), card = main.querySelector(':scope > .ios-testlink');
+      if (on) {
+        if (!main.hasAttribute('data-ios-tl')) main.setAttribute('data-ios-tl', '');
+        if (!card) main.appendChild(testCard());
+      } else {
+        if (main.hasAttribute('data-ios-tl')) main.removeAttribute('data-ios-tl');
+        if (card) card.remove();
+      }
+    }
+    if (!tabWatch && window.MutationObserver) {
+      tabWatch = true;
+      new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    }
+    sync();
+  }
+
   function tabBtn() {
     var c = C.testClick;
     if (c.indexOf('text:') !== 0) return document.querySelector(c);

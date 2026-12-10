@@ -458,3 +458,13 @@ html[data-ios-test] body { overflow: auto !important; }
 
 /* emoji o'rnidagi SVG belgilar */
 svg.ios-em { display: inline-block !important; width: 1em !important; height: 1em !important; flex: none; vertical-align: -0.125em; margin: 0; }
+
+/* dars ichidagi test o'rniga havola kartasi */
+html[data-ios] [data-ios-tl] > *:not(.section-head):not(.ios-testlink) { display: none !important; }
+.ios-testlink { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 22px; border-radius: var(--ios-radius); background: var(--ios-card); border: 0.5px solid var(--ios-sep); box-shadow: var(--ios-shadow); font-family: var(--ios-font); }
+.ios-testlink strong { display: block; font-size: 18px; color: var(--ios-label); }
+.ios-testlink span { display: block; margin-top: 3px; font-size: 15px; color: var(--ios-label2); }
+html[data-ios] .ios-testlink a { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #007aff; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+.ios-testlink a svg { width: 18px; height: 18px; }
+.ios-testlink a:hover { filter: brightness(1.08); }
+@media print { .ios-testlink { display: none !important; } }
