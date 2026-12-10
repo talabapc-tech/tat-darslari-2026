@@ -403,8 +403,8 @@ html[data-ios-test] body { overflow: auto !important; }
 #ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
 #ios-who-form label span { font-size: 13px; font-weight: 600; color: var(--ios-label2); }
-#ios-who-form input { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
-#ios-who-form input:focus { border-color: var(--tc2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
+#ios-who-form input, #ios-who-form select { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
+#ios-who-form input:focus, #ios-who-form select:focus { border-color: var(--tc2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
 #ios-who-form button { font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px; cursor: pointer; margin-top: 4px; }
 #ios-who-form button:hover { filter: brightness(1.08); }
 #ios-who-form button:active { opacity: 0.6; }

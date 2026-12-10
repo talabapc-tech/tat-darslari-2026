@@ -1295,8 +1295,8 @@ html[data-ios-test] body { overflow: auto !important; }
 #ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
 #ios-who-form label span { font-size: 13px; font-weight: 600; color: var(--ios-label2); }
-#ios-who-form input { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
-#ios-who-form input:focus { border-color: var(--tc2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
+#ios-who-form input, #ios-who-form select { font: inherit; font-size: 17px; color: var(--ios-label); background: var(--ios-fill2); border: 1px solid var(--ios-sep); border-radius: 12px; padding: 12px 14px; outline: none; width: 100%; box-sizing: border-box; }
+#ios-who-form input:focus, #ios-who-form select:focus { border-color: var(--tc2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
 #ios-who-form button { font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px; cursor: pointer; margin-top: 4px; }
 #ios-who-form button:hover { filter: brightness(1.08); }
 #ios-who-form button:active { opacity: 0.6; }
@@ -1755,22 +1755,48 @@ html[data-ios] .ios-testlink a { display: inline-flex; align-items: center; gap:
       '<p class="ios-cv-date">' + dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil</p></div>' +
       '<div class="ios-cv-r"><h3>Testga kirish</h3><p>Ism-familiya va guruhingizni yozing. Ular natija bilan birga ko‘rinib turadi.</p></div>';
     var f = el('form', { id: 'ios-who-form', autocomplete: 'on' });
-    f.innerHTML = '<label><span>Ism va familiya</span><input name="ism" required minlength="3" maxlength="60" autocomplete="name" placeholder="Masalan: Aliyev Vali"></label>' +
-      '<label><span>Guruh</span><input name="guruh" required maxlength="12" list="ios-guruhlar" autocomplete="off" placeholder="Masalan: 26-02"></label>' +
-      '<datalist id="ios-guruhlar">' + GROUPS.map(function (g) { return '<option value="' + g + '">'; }).join('') + '</datalist>' +
+    /* sahifaning o'z ro'yxatdan o'tish shakli bo'lsa (5, 7, 10-dars testlari), ism faqat shu yerda so'raladi va o'sha shaklga o'tkaziladi */
+    var own = document.getElementById('inp-lastname'), ownG = document.getElementById('inp-group'), ownPc = document.getElementById('inp-pc');
+    var field = function (label, html) { return '<label><span>' + label + '</span>' + html + '</label>'; };
+    f.innerHTML = (own
+        ? field('Familiya', '<input name="fam" required minlength="2" maxlength="40" autocomplete="family-name" placeholder="Masalan: Valiyev">') +
+          field('Ism', '<input name="first" required minlength="2" maxlength="40" autocomplete="given-name" placeholder="Masalan: Ali">')
+        : field('Ism va familiya', '<input name="ism" required minlength="3" maxlength="60" autocomplete="name" placeholder="Masalan: Aliyev Vali">')) +
+      (own && ownG
+        ? field('Guruh', '<select name="guruh" required>' + ownG.innerHTML + '</select>')
+        : field('Guruh', '<input name="guruh" required maxlength="12" list="ios-guruhlar" autocomplete="off" placeholder="Masalan: 26-02">') +
+          '<datalist id="ios-guruhlar">' + GROUPS.map(function (g) { return '<option value="' + g + '">'; }).join('') + '</datalist>') +
+      (own && ownPc ? field('Kompyuter raqami', '<input name="pc" type="number" required min="1" max="99" step="1" placeholder="Masalan: 7">') : '') +
       '<button type="submit">Testni boshlash</button>';
-    f.elements.ism.value = saved.ism || '';
-    f.elements.guruh.value = saved.guruh || '';
+    if (own) {
+      var parts = String(saved.ism || '').split(' ');
+      f.elements.fam.value = saved.fam || parts[0] || '';
+      f.elements.first.value = saved.first || parts.slice(1).join(' ');
+      if (ownPc) f.elements.pc.value = saved.pc || '';
+      if (ownG) {
+        var opt = Array.prototype.filter.call(f.elements.guruh.options, function (o) { return o.value && saved.guruh && (o.value === saved.guruh || o.value.slice(-saved.guruh.length) === saved.guruh); })[0];
+        f.elements.guruh.value = opt ? opt.value : '';
+      } else f.elements.guruh.value = saved.guruh || '';
+    } else {
+      f.elements.ism.value = saved.ism || '';
+      f.elements.guruh.value = saved.guruh || '';
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ism = f.elements.ism.value.trim().replace(/\s+/g, ' '), g = f.elements.guruh.value.trim();
-      if (ism.length < 3 || !g) return;
-      who = { ism: ism, guruh: g };
+      var val = function (n) { return f.elements[n] ? f.elements[n].value.trim().replace(/\s+/g, ' ') : ''; };
+      var g = val('guruh'), fam = val('fam'), first = val('first'), ism = own ? (fam + ' ' + first).trim() : val('ism');
+      if (ism.length < 3 || !g || (own && (!fam || !first))) return;
+      who = own ? { ism: ism, guruh: g, fam: fam, first: first, pc: val('pc') } : { ism: ism, guruh: g };
       try { localStorage.setItem(WHO, JSON.stringify(who)); } catch (er) {}
       cv.remove();
       showWho(document.getElementById('ios-head') || head);
       window.scrollTo(0, 0);
       openGate();
+      if (own && own.form) {  // sahifaning o'z shaklini to'ldirib, testni darhol boshlaymiz
+        var put = function (x, v) { if (x) { x.value = v; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); } };
+        put(own, fam); put(document.getElementById('inp-firstname'), first); put(ownG, g); put(ownPc, val('pc'));
+        if (own.form.requestSubmit) own.form.requestSubmit(); else own.form.querySelector('[type="submit"]').click();
+      }
     });
     cv.querySelector('.ios-cv-r').appendChild(f);
     document.body.appendChild(cv);
