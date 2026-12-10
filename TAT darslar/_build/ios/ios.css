@@ -378,7 +378,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 
 /* chop etishda iOS qismlari qog'ozga tushmaydi */
 @media print {
-  #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
+  #ios-lcover, #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
 }
 
 /* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
@@ -387,13 +387,26 @@ html[data-ios] [data-ios-hid] { display: none !important; }
 html[data-ios-test] .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
 /* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
+/* dars boshidagi katta mavzu ekrani: #ios-cover bilan bir xil "Ikki qism" uslubi, lekin sahifa oqimida (100vh) */
+#ios-lcover { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; min-height: 100dvh; font-family: var(--ios-font); background: var(--ios-card); }
+#ios-lcover .ios-lc-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 460px; counter-reset: none; }
+#ios-lcover .ios-lc-plan a { display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; margin: 0 -10px; border-radius: 10px; color: var(--ios-label); text-decoration: none; font-size: 16px; line-height: 1.35; }
+#ios-lcover .ios-lc-plan a:hover { background: var(--ios-fill2); }
+#ios-lcover .ios-lc-plan small { flex: 0 0 22px; font-size: 14px; font-weight: 800; color: var(--tc2); text-align: right; }
+html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
+#ios-lcover .ios-lc-plan .more { color: var(--ios-label3); font-size: 14px; padding: 4px 0 0 34px; }
+#ios-lcover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
+#ios-lcover .ios-lc-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px 22px; cursor: pointer; }
+#ios-lcover .ios-lc-go svg { width: 18px; height: 18px; }
+#ios-lcover .ios-lc-go:hover { filter: brightness(1.08); }
+#ios-lcover .ios-lc-go:active { opacity: .6; }
 #ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
-#ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-#ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
-#ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
-#ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
-#ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-#ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
+#ios-lcover .ios-cv-l, #ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+#ios-lcover .ios-cv-cap, #ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
+#ios-lcover h2, #ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+#ios-lcover .ios-cv-date, #ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
+#ios-lcover .ios-cv-r, #ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#ios-lcover h3, #ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
 #ios-cover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
 #ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
@@ -408,6 +421,9 @@ html[data-ios-test] body { overflow: auto !important; }
   #ios-cover .ios-cv-l { min-height: 42vh; min-height: 42dvh; }
   #ios-cover h2 { font-size: clamp(30px, 8.6vw, 44px); }
   #ios-cover .ios-cv-r { justify-content: flex-start; }
+  #ios-lcover { grid-template-columns: 1fr; min-height: 0; }
+  #ios-lcover .ios-cv-l { min-height: 62vh; min-height: 62dvh; }
+  #ios-lcover h2 { font-size: clamp(30px, 8.6vw, 44px); }
 }
 #ios-who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 10px 0 4px; font-family: var(--ios-font); font-size: 15px; color: var(--ios-label2); }
 #ios-who b { color: var(--ios-label); font-weight: 600; }

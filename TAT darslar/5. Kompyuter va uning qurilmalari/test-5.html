@@ -1270,7 +1270,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 
 /* chop etishda iOS qismlari qog'ozga tushmaydi */
 @media print {
-  #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
+  #ios-lcover, #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
 }
 
 /* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
@@ -1279,13 +1279,26 @@ html[data-ios] [data-ios-hid] { display: none !important; }
 html[data-ios-test] .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
 /* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
+/* dars boshidagi katta mavzu ekrani: #ios-cover bilan bir xil "Ikki qism" uslubi, lekin sahifa oqimida (100vh) */
+#ios-lcover { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; min-height: 100dvh; font-family: var(--ios-font); background: var(--ios-card); }
+#ios-lcover .ios-lc-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 460px; counter-reset: none; }
+#ios-lcover .ios-lc-plan a { display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; margin: 0 -10px; border-radius: 10px; color: var(--ios-label); text-decoration: none; font-size: 16px; line-height: 1.35; }
+#ios-lcover .ios-lc-plan a:hover { background: var(--ios-fill2); }
+#ios-lcover .ios-lc-plan small { flex: 0 0 22px; font-size: 14px; font-weight: 800; color: var(--tc2); text-align: right; }
+html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
+#ios-lcover .ios-lc-plan .more { color: var(--ios-label3); font-size: 14px; padding: 4px 0 0 34px; }
+#ios-lcover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
+#ios-lcover .ios-lc-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px 22px; cursor: pointer; }
+#ios-lcover .ios-lc-go svg { width: 18px; height: 18px; }
+#ios-lcover .ios-lc-go:hover { filter: brightness(1.08); }
+#ios-lcover .ios-lc-go:active { opacity: .6; }
 #ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
-#ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-#ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
-#ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
-#ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
-#ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-#ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
+#ios-lcover .ios-cv-l, #ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+#ios-lcover .ios-cv-cap, #ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
+#ios-lcover h2, #ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+#ios-lcover .ios-cv-date, #ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
+#ios-lcover .ios-cv-r, #ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#ios-lcover h3, #ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
 #ios-cover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
 #ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
@@ -1300,6 +1313,9 @@ html[data-ios-test] body { overflow: auto !important; }
   #ios-cover .ios-cv-l { min-height: 42vh; min-height: 42dvh; }
   #ios-cover h2 { font-size: clamp(30px, 8.6vw, 44px); }
   #ios-cover .ios-cv-r { justify-content: flex-start; }
+  #ios-lcover { grid-template-columns: 1fr; min-height: 0; }
+  #ios-lcover .ios-cv-l { min-height: 62vh; min-height: 62dvh; }
+  #ios-lcover h2 { font-size: clamp(30px, 8.6vw, 44px); }
 }
 #ios-who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 10px 0 4px; font-family: var(--ios-font); font-size: 15px; color: var(--ios-label2); }
 #ios-who b { color: var(--ios-label); font-weight: 600; }
@@ -1345,7 +1361,7 @@ html[data-ios-test] body { overflow: auto !important; }
     if (TEST && !(tReady && who) && !d.hasAttribute('data-ios-gate')) d.setAttribute('data-ios-gate', '');
     if (d.getAttribute('data-theme') !== resolved()) apply();
     if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
-      document.querySelectorAll('#ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
+      document.querySelectorAll('#ios-lcover, #ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
       build();
     }
   }
@@ -1372,7 +1388,7 @@ html[data-ios-test] body { overflow: auto !important; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------- kunduzgi rejimda o'qilmay qoladigan qattiq ranglarni tuzatish ---------- */
-  var KEEP = '.page, .sheet, .ww-page, .sample-doc, .a4-demo, .fmt-paper, .sel-paper, svg, img, video, canvas, iframe, #ios-nav, #ios-head, .ios-sheet, .ios-menu, [data-ios-keep]';
+  var KEEP = '#ios-lcover, #ios-cover, .page, .sheet, .ww-page, .sample-doc, .a4-demo, .fmt-paper, .sel-paper, svg, img, video, canvas, iframe, #ios-nav, #ios-head, .ios-sheet, .ios-menu, [data-ios-keep]';
   function rgba(s) {
     var m = s && s.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
@@ -1502,6 +1518,7 @@ html[data-ios-test] body { overflow: auto !important; }
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
+    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav, secs);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -1586,6 +1603,29 @@ html[data-ios-test] body { overflow: auto !important; }
       p(dt.getDate()) + '.' + p(dt.getMonth() + 1) + '.' + dt.getFullYear() + ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes()) + '</span>');
     head.appendChild(w);
   }
+  function lessonColor() {
+    if (C.color) return C.color;
+    var m = String(C.num || '').match(/^(\d+)/);
+    return (m && COLORS[+m[1]]) || ['#38bdf8', '#0369a1'];
+  }
+  function today() { var dt = new Date(); return dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil'; }
+  /* dars boshidagi katta mavzu ekrani ("Ikki qism"): eski #splash / #tat-topic-cover o'rniga.
+     Chapda dars rangida raqam, katta mavzu va sana; o'ngda dars rejasi va "Darsni boshlash" tugmasi. */
+  function lessonCover(nav, secs) {
+    var col = lessonColor();
+    var cv = el('section', { id: 'ios-lcover', 'aria-label': 'Dars mavzusi', style: '--tc:' + col[0] + ';--tc2:' + col[1] });
+    var plan = secs.length > 1
+      ? '<ol class="ios-lc-plan">' + secs.slice(0, 9).map(function (x) { return '<li><a href="#' + esc(x.id) + '"><small>' + esc(x.n) + '</small>' + esc(x.t) + '</a></li>'; }).join('') +
+        (secs.length > 9 ? '<li class="more">… yana ' + (secs.length - 9) + ' ta bo‘lim</li>' : '') + '</ol>'
+      : '<p>Mavzuni o‘rganishni boshlash uchun tugmani bosing yoki pastga suring.</p>';
+    cv.innerHTML = '<div class="ios-cv-l"><p class="ios-cv-cap">' + esc(C.num || '') + '</p><h2>' + esc(C.title || document.title) + '</h2>' +
+      '<p class="ios-cv-date">' + today() + '</p></div>' +
+      '<div class="ios-cv-r"><h3>' + (secs.length > 1 ? 'Dars rejasi' : 'Darsga xush kelibsiz') + '</h3>' + plan +
+      '<button type="button" class="ios-lc-go">Darsni boshlash<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button></div>';
+    cv.querySelector('.ios-lc-go').addEventListener('click', function () { window.scrollTo({ top: cv.offsetTop + cv.offsetHeight, behavior: 'smooth' }); });
+    nav.parentNode.insertBefore(cv, nav);
+  }
+
   /* dars kartasining ranglari (mundarija bilan bir xil): muqovaning chap paneli */
   var COLORS = { 1: ['#38bdf8', '#2563eb'], 2: ['#c084fc', '#7c3aed'], 3: ['#34d399', '#0d9488'], 4: ['#22d3ee', '#0284c7'],
     5: ['#fb923c', '#ea580c'], 6: ['#818cf8', '#4f46e5'], 7: ['#fbbf24', '#d97706'], 8: ['#f472b6', '#db2777'],

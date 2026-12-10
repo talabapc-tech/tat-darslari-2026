@@ -37,7 +37,7 @@
     if (TEST && !(tReady && who) && !d.hasAttribute('data-ios-gate')) d.setAttribute('data-ios-gate', '');
     if (d.getAttribute('data-theme') !== resolved()) apply();
     if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
-      document.querySelectorAll('#ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
+      document.querySelectorAll('#ios-lcover, #ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
       build();
     }
   }
@@ -64,7 +64,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------- kunduzgi rejimda o'qilmay qoladigan qattiq ranglarni tuzatish ---------- */
-  var KEEP = '.page, .sheet, .ww-page, .sample-doc, .a4-demo, .fmt-paper, .sel-paper, svg, img, video, canvas, iframe, #ios-nav, #ios-head, .ios-sheet, .ios-menu, [data-ios-keep]';
+  var KEEP = '#ios-lcover, #ios-cover, .page, .sheet, .ww-page, .sample-doc, .a4-demo, .fmt-paper, .sel-paper, svg, img, video, canvas, iframe, #ios-nav, #ios-head, .ios-sheet, .ios-menu, [data-ios-keep]';
   function rgba(s) {
     var m = s && s.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
@@ -194,6 +194,7 @@
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
+    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav, secs);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -278,6 +279,29 @@
       p(dt.getDate()) + '.' + p(dt.getMonth() + 1) + '.' + dt.getFullYear() + ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes()) + '</span>');
     head.appendChild(w);
   }
+  function lessonColor() {
+    if (C.color) return C.color;
+    var m = String(C.num || '').match(/^(\d+)/);
+    return (m && COLORS[+m[1]]) || ['#38bdf8', '#0369a1'];
+  }
+  function today() { var dt = new Date(); return dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil'; }
+  /* dars boshidagi katta mavzu ekrani ("Ikki qism"): eski #splash / #tat-topic-cover o'rniga.
+     Chapda dars rangida raqam, katta mavzu va sana; o'ngda dars rejasi va "Darsni boshlash" tugmasi. */
+  function lessonCover(nav, secs) {
+    var col = lessonColor();
+    var cv = el('section', { id: 'ios-lcover', 'aria-label': 'Dars mavzusi', style: '--tc:' + col[0] + ';--tc2:' + col[1] });
+    var plan = secs.length > 1
+      ? '<ol class="ios-lc-plan">' + secs.slice(0, 9).map(function (x) { return '<li><a href="#' + esc(x.id) + '"><small>' + esc(x.n) + '</small>' + esc(x.t) + '</a></li>'; }).join('') +
+        (secs.length > 9 ? '<li class="more">… yana ' + (secs.length - 9) + ' ta bo‘lim</li>' : '') + '</ol>'
+      : '<p>Mavzuni o‘rganishni boshlash uchun tugmani bosing yoki pastga suring.</p>';
+    cv.innerHTML = '<div class="ios-cv-l"><p class="ios-cv-cap">' + esc(C.num || '') + '</p><h2>' + esc(C.title || document.title) + '</h2>' +
+      '<p class="ios-cv-date">' + today() + '</p></div>' +
+      '<div class="ios-cv-r"><h3>' + (secs.length > 1 ? 'Dars rejasi' : 'Darsga xush kelibsiz') + '</h3>' + plan +
+      '<button type="button" class="ios-lc-go">Darsni boshlash<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button></div>';
+    cv.querySelector('.ios-lc-go').addEventListener('click', function () { window.scrollTo({ top: cv.offsetTop + cv.offsetHeight, behavior: 'smooth' }); });
+    nav.parentNode.insertBefore(cv, nav);
+  }
+
   /* dars kartasining ranglari (mundarija bilan bir xil): muqovaning chap paneli */
   var COLORS = { 1: ['#38bdf8', '#2563eb'], 2: ['#c084fc', '#7c3aed'], 3: ['#34d399', '#0d9488'], 4: ['#22d3ee', '#0284c7'],
     5: ['#fb923c', '#ea580c'], 6: ['#818cf8', '#4f46e5'], 7: ['#fbbf24', '#d97706'], 8: ['#f472b6', '#db2777'],
