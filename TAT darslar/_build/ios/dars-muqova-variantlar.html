@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dars boshlanishi: 10 ta variant</title>
+<style>
+  :root { --c: #38bdf8; --c2: #0369a1; --bgimg: url('../../8. MS Office va Word/images/win11_bg.jpg'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111214; color: #e9e9ee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif; }
+  .top { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 20px; background: rgba(17,18,20,.9); backdrop-filter: blur(12px); border-bottom: 1px solid #2a2b30; }
+  .top h1 { margin: 0; font-size: 18px; }
+  .top p { margin: 2px 0 0; font-size: 13px; color: #9a9aa3; }
+  .seg { display: inline-flex; background: #24252a; border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: transparent; color: #cfcfd6; font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+  .seg button.on { background: #3a3b42; color: #fff; }
+  .list { padding: 24px 20px 60px; display: grid; gap: 34px; max-width: 1240px; margin: 0 auto; }
+  .item h2 { margin: 0 0 4px; font-size: 20px; }
+  .item h2 b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: #00121c; font-size: 16px; margin-right: 8px; }
+  .item > p { margin: 0 0 12px; color: #9a9aa3; font-size: 14px; }
+  .frame { margin: 0 auto; width: 100%; height: 640px; border-radius: 18px; overflow: hidden; border: 1px solid #2a2b30; position: relative; transition: width .25s; container-type: inline-size; }
+  body.phone .frame { width: 375px; height: 720px; border-radius: 34px; border: 8px solid #2a2b30; }
+  .scr { position: absolute; inset: 0; overflow: auto; }
+  .go { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; padding: 13px 22px; border: 0; border-radius: 12px; cursor: pointer; }
+  .go::after { content: '↓'; }
+  ol.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  ol.plan li { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; font-size: 15px; line-height: 1.35; }
+  ol.plan li b { flex: 0 0 20px; text-align: right; font-size: 13px; }
+
+  /* 1. Ikki qism (hozir saytda) */
+  .v1 { display: grid; grid-template-columns: 1.15fr 1fr; background: #fff; }
+  .v1 .l { background: radial-gradient(120% 90% at 0 0, rgba(56,189,248,.55), transparent 60%), linear-gradient(160deg, var(--c2), #023250); color: #fff; padding: 40px clamp(20px, 4cqi, 54px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .v1 .cap { font-weight: 800; font-size: 16px; }
+  .v1 h3 { margin: 0; font-size: clamp(32px, 5.4cqi, 62px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; }
+  .v1 .date { font-weight: 600; opacity: .88; }
+  .v1 .r { color: #111; padding: 40px clamp(20px, 4cqi, 50px); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .v1 .r h4 { margin: 0; font-size: 24px; }
+  .v1 ol.plan b { color: var(--c2); }
+  .v1 .go { background: var(--c2); color: #fff; align-self: flex-start; margin-top: 8px; }
+  @container (max-width: 640px) { .v1 { grid-template-columns: 1fr; } .v1 .l { min-height: 400px; } }
+
+  /* 2. Klassik (eski muqova) */
+  .v2 { background: var(--bgimg) center/cover; display: grid; place-items: center; text-align: center; color: #fff; }
+  .v2::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(10px); background: rgba(7,9,14,.62); }
+  .v2 .in { position: relative; display: grid; justify-items: center; gap: 16px; padding: 24px; max-width: 920px; }
+  .v2 h3 { margin: 0; font-size: clamp(32px, 6.4cqi, 60px); font-weight: 900; letter-spacing: -.03em; line-height: 1.13; }
+  .v2 .date { margin: 0; color: rgba(255,255,255,.8); font-weight: 600; font-size: 18px; }
+  .v2 .hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 14px; color: rgba(255,255,255,.7); animation: bob 1.8s infinite; }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+  /* 3. Qolip (19-25 darslarning eski muqovasi): qorong'i, o'ngda katta belgi */
+  .v3 { background: radial-gradient(circle at 78% 30%, rgba(56,189,248,.4), transparent 45%), radial-gradient(circle at 12% 88%, rgba(56,189,248,.2), transparent 45%), radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0/22px 22px, #07090e; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 30px 6cqi; gap: 14px; overflow: hidden; }
+  .v3 svg.ic { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: min(38cqi, 420px); opacity: .55; }
+  .v3 .cap { font-weight: 700; color: var(--c); letter-spacing: .1em; text-transform: uppercase; font-size: 14px; position: relative; }
+  .v3 h3 { margin: 0; font-size: clamp(32px, 6cqi, 58px); font-weight: 900; line-height: 1.12; max-width: 55cqi; position: relative; letter-spacing: -.03em; }
+  .v3 .date { color: rgba(255,255,255,.75); position: relative; }
+  .v3 .go { background: var(--c); color: #00121c; align-self: flex-start; position: relative; margin-top: 8px; }
+  @container (max-width: 560px) { .v3 h3 { max-width: none; } .v3 svg.ic { top: auto; bottom: 6%; transform: none; width: 60cqi; opacity: .3; } }
+
+  /* 4. Aurora: nurli fon, katta sarlavha, reja yorliqlar qatorida */
+  .v4 { background: radial-gradient(60% 70% at 15% 20%, #2563eb 0, transparent 60%), radial-gradient(55% 60% at 85% 30%, #7c3aed 0, transparent 60%), radial-gradient(60% 60% at 60% 95%, #0ea5e9 0, transparent 60%), #0a0d1f; color: #fff; padding: 40px clamp(20px, 6cqi, 70px); display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: hidden; }
+  .v4 .num { position: absolute; right: -20px; bottom: -60px; font-size: clamp(220px, 42cqi, 420px); font-weight: 900; line-height: 1; color: rgba(255,255,255,.07); letter-spacing: -.06em; }
+  .v4 .cap { font-weight: 700; color: #a5f3fc; position: relative; }
+  .v4 h3 { margin: 0; font-size: clamp(34px, 7cqi, 70px); font-weight: 900; line-height: 1.03; letter-spacing: -.035em; max-width: 840px; position: relative; }
+  .v4 .chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; max-width: 860px; }
+  .v4 .chips span { font-size: 13.5px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+  .v4 .row { display: flex; gap: 16px; align-items: center; position: relative; flex-wrap: wrap; }
+  .v4 .go { background: #fff; color: #1e1b4b; }
+  .v4 .date { color: rgba(255,255,255,.75); }
+
+  /* 5. Oq jurnal: serif sarlavha, reja ikki ustunda */
+  .v5 { background: #fbfbfa; color: #111; padding: 44px clamp(20px, 7cqi, 80px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .v5 .row { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6b6b6b; }
+  .v5 .row i { flex: 0 0 48px; height: 3px; background: var(--c2); }
+  .v5 h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 7cqi, 72px); font-weight: 700; line-height: 1.04; max-width: 900px; }
+  .v5 ol.plan { grid-template-columns: 1fr 1fr; column-gap: 30px; border-top: 1px solid #ddd; padding-top: 14px; max-width: 900px; }
+  .v5 ol.plan b { color: var(--c2); }
+  .v5 .foot { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; color: #6b6b6b; }
+  .v5 .go { background: #111; color: #fff; }
+  @container (max-width: 620px) { .v5 ol.plan { grid-template-columns: 1fr; } }
+
+  /* 6. Ulkan raqam */
+  .v6 { background: linear-gradient(135deg, #06131f, #0b2236); color: #fff; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(16px, 4cqi, 50px); padding: 30px clamp(20px, 5cqi, 60px); }
+  .v6 .big { font-size: clamp(150px, 28cqi, 300px); font-weight: 900; line-height: .85; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 3px var(--c); }
+  .v6 .r { display: grid; gap: 14px; justify-items: start; }
+  .v6 .cap { font-weight: 800; color: var(--c); letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+  .v6 h3 { margin: 0; font-size: clamp(30px, 5cqi, 52px); font-weight: 800; line-height: 1.1; }
+  .v6 .date { color: #9fb3c8; }
+  .v6 .go { background: var(--c); color: #00121c; }
+  @container (max-width: 560px) { .v6 { grid-template-columns: 1fr; align-content: center; } .v6 .big { font-size: 130px; } }
+
+  /* 7. Shisha karta */
+  .v7 { background: var(--bgimg) center/cover; display: grid; place-items: center; padding: 20px; }
+  .v7 .card { width: 100%; max-width: 600px; padding: 32px 28px; border-radius: 28px; background: rgba(255,255,255,.72); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 30px 80px rgba(0,0,0,.35); color: #111; display: grid; gap: 14px; justify-items: center; text-align: center; }
+  .v7 .ic { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, var(--c), var(--c2)); color: #fff; font-size: 30px; font-weight: 800; }
+  .v7 h3 { margin: 0; font-size: clamp(28px, 5cqi, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+  .v7 .date { color: #555; margin: 0; }
+  .v7 .go { background: #007aff; color: #fff; }
+
+  /* 8. Neon */
+  .v8 { background: #000; color: #fff; display: grid; place-items: center; text-align: center; padding: 30px 20px; overflow: hidden; }
+  .v8::before { content: ''; position: absolute; width: 520px; height: 520px; left: 50%; top: 45%; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(from 90deg, #22d3ee, #a855f7, #f43f5e, #22d3ee); filter: blur(90px); opacity: .45; }
+  .v8 .in { position: relative; display: grid; gap: 18px; justify-items: center; max-width: 900px; }
+  .v8 .cap { font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #a5b4fc; }
+  .v8 h3 { margin: 0; font-size: clamp(36px, 7.4cqi, 72px); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; background: linear-gradient(90deg, #67e8f9, #c4b5fd, #fda4af); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .v8 .date { color: #a1a1aa; margin: 0; }
+  .v8 .go { background: linear-gradient(90deg, #06b6d4, #8b5cf6); color: #fff; }
+
+  /* 9. Kitob bobi */
+  .v9 { background: #f6f1e7; color: #2a2118; display: grid; place-items: center; text-align: center; padding: 30px 20px; font-family: Georgia, "Times New Roman", serif; }
+  .v9 .in { display: grid; gap: 16px; justify-items: center; max-width: 820px; }
+  .v9 .cap { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .35em; text-transform: uppercase; color: #8a6d4b; }
+  .v9 h3 { margin: 0; font-size: clamp(34px, 6.6cqi, 64px); font-weight: 400; font-style: italic; line-height: 1.1; }
+  .v9 .orn { display: flex; align-items: center; gap: 12px; color: #b08d5f; width: min(320px, 70%); }
+  .v9 .orn i { flex: 1; height: 1px; background: currentColor; }
+  .v9 .learn { font-size: 17px; line-height: 1.6; color: #4a3d2f; max-width: 620px; margin: 0; }
+  .v9 .go { background: #2a2118; color: #f6f1e7; font-family: -apple-system, "Segoe UI", sans-serif; }
+
+  /* 10. Taqdimot sahnasi */
+  .v10 { background: #000; color: #f5f5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px; padding: 30px 20px; }
+  .v10 .cap { font-size: 19px; font-weight: 600; color: #86868b; }
+  .v10 h3 { margin: 0; font-size: clamp(38px, 8cqi, 80px); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; max-width: 960px; background: linear-gradient(180deg, #fff 30%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .v10 .date { color: #86868b; font-size: 17px; }
+  .v10 .go { background: #f5f5f7; color: #000; border-radius: 999px; padding: 14px 28px; }
+  .v10 .strip { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding: 4px; }
+  .v10 .strip span { flex: 0 0 auto; font-size: 13.5px; padding: 8px 14px; border-radius: 999px; background: #1d1d1f; color: #d2d2d7; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>Dars boshlanishi: 10 ta variant</h1>
+      <p>Namuna: 19-dars. Tanlagan raqamingizni yozing, uni barcha dars sahifalariga qo'yaman.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Ekran o'lchami">
+      <button type="button" class="on" data-w="pc">Kompyuter</button>
+      <button type="button" data-w="phone">Telefon</button>
+    </div>
+  </div>
+
+  <div class="list">
+    <section class="item">
+      <h2><b>1</b>Ikki qism (hozir saytda shu turibdi)</h2>
+      <p>Chapda dars rangida katta mavzu va sana, o'ngda dars rejasi (bo'lim bosilsa o'sha yerga o'tadi) va "Darsni boshlash".</p>
+      <div class="frame"><div class="scr v1">
+        <div class="l"><div class="cap">19-dars</div><h3>Hujjatlarni printerdan chop etish</h3><div class="date" data-date></div></div>
+        <div class="r"><h4>Dars rejasi</h4><ol class="plan" data-plan></ol><button class="go">Darsni boshlash</button></div>
+      </div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>2</b>Klassik (eski muqova)</h2>
+      <p>Avval darslarda bo'lgan ekranning o'zi: xira Windows fon rasmi, markazda katta oq sarlavha va sana. Bosilsa darsga tushadi.</p>
+      <div class="frame"><div class="scr v2"><div class="in">
+        <h3>Hujjatlarni printerdan<br>chop etish</h3>
+        <p class="date" data-date></p>
+      </div><div class="hint">Pastga suring ↓</div></div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>3</b>Qorong'i, katta belgi bilan</h2>
+      <p>19–25-darslarning eski muqovasi uslubi: qorong'i nuqtali fon, chapda sarlavha, o'ngda dars mavzusining katta belgisi (bu yerda printer).</p>
+      <div class="frame"><div class="scr v3">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <div class="cap">19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <div class="date" data-date></div>
+        <button class="go">Darsni boshlash</button>
+      </div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>4</b>Aurora</h2>
+      <p>Ko'k-binafsha nurli fon, ulkan sarlavha, orqada katta "19". Dars rejasi kichik yorliqlar qatorida.</p>
+      <div class="frame"><div class="scr v4">
+        <div class="num">19</div>
+        <div class="cap">19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <div class="chips" data-chips></div>
+        <div class="row"><button class="go">Darsni boshlash</button><span class="date" data-date></span></div>
+      </div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>5</b>Oq jurnal</h2>
+      <p>Oq fon, kitob shriftida katta sarlavha, dars rejasi ikki ustunda. Proyektorda eng aniq ko'rinadi.</p>
+      <div class="frame"><div class="scr v5">
+        <div class="row"><i></i>19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <ol class="plan" data-plan></ol>
+        <div class="foot"><button class="go">Darsni boshlash</button><span data-date></span></div>
+      </div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>6</b>Ulkan raqam</h2>
+      <p>Chapda dars raqami katta konturli shriftda, o'ngda mavzu, sana va tugma.</p>
+      <div class="frame"><div class="scr v6">
+        <div class="big">19</div>
+        <div class="r"><div class="cap">Dars</div><h3>Hujjatlarni printerdan chop etish</h3><div class="date" data-date></div><button class="go">Darsni boshlash</button></div>
+      </div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>7</b>Shisha karta</h2>
+      <p>Fon rasmi ustida markazda oq shisha karta: dars belgisi, mavzu, sana va tugma.</p>
+      <div class="frame"><div class="scr v7"><div class="card">
+        <div class="ic">19</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <p class="date" data-date></p>
+        <button class="go">Darsni boshlash</button>
+      </div></div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>8</b>Neon</h2>
+      <p>Qora fon, rangli gradient sarlavha, orqada yumshoq nurli halqa.</p>
+      <div class="frame"><div class="scr v8"><div class="in">
+        <div class="cap">19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <p class="date" data-date></p>
+        <button class="go">Darsni boshlash</button>
+      </div></div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>9</b>Kitob bobi</h2>
+      <p>Kitobning yangi bobi kabi: krem rang qog'oz, kursiv sarlavha, bezak chiziq va "bugun nimani o'rganamiz" qisqacha.</p>
+      <div class="frame"><div class="scr v9"><div class="in">
+        <div class="cap">19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <div class="orn"><i></i>✦<i></i></div>
+        <p class="learn">Bugun Word, Excel va PDF hujjatlarini printerdan chiqarishni, bet oralig'i, nusxa soni va masshtabni sozlashni o'rganamiz.</p>
+        <button class="go">Darsni boshlash</button>
+      </div></div></div>
+    </section>
+
+    <section class="item">
+      <h2><b>10</b>Taqdimot sahnasi</h2>
+      <p>Taqdimot boshidagi sahna kabi: qora fon, markazda oqdan dars rangiga o'tuvchi ulkan sarlavha, pastda bo'limlar gorizontal tasmada.</p>
+      <div class="frame"><div class="scr v10">
+        <div class="cap">19-dars</div>
+        <h3>Hujjatlarni printerdan chop etish</h3>
+        <div class="date" data-date></div>
+        <button class="go">Darsni boshlash</button>
+        <div class="strip" data-chips></div>
+      </div></div>
+    </section>
+  </div>
+
+<script>
+  (function () {
+    var PLAN = ["Chop etishdan oldin: to'rtta tekshiruv", "Chop etish paneli: har bir tugma", "Word hujjatini chop etish", "Excel jadvalini chop etish",
+      "PDF yasash va PDF'ni chop etish", "Tez-tez uchraydigan xatolar", "Amaliy topshiriq", "Bilimingizni tekshiring"];
+    var oy = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+    var d = new Date(), full = d.getDate() + '-' + oy[d.getMonth()] + ', ' + d.getFullYear() + '-yil';
+    document.querySelectorAll('[data-date]').forEach(function (e) { e.textContent = full; });
+    document.querySelectorAll('[data-plan]').forEach(function (e) { e.innerHTML = PLAN.map(function (t, i) { return '<li><b>' + (i + 1) + '</b>' + t + '</li>'; }).join(''); });
+    document.querySelectorAll('[data-chips]').forEach(function (e) { e.innerHTML = PLAN.map(function (t, i) { return '<span>' + (i + 1) + '. ' + t + '</span>'; }).join(''); });
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.body.classList.toggle('phone', b.getAttribute('data-w') === 'phone');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

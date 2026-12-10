@@ -1043,26 +1043,13 @@ html[data-ios] [data-ios-hid] { display: none !important; }
 html[data-ios-test] .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
 /* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
-/* dars boshidagi katta mavzu ekrani: #ios-cover bilan bir xil "Ikki qism" uslubi, lekin sahifa oqimida (100vh) */
-#ios-lcover { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; min-height: 100dvh; font-family: var(--ios-font); background: var(--ios-card); }
-#ios-lcover .ios-lc-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 460px; counter-reset: none; }
-#ios-lcover .ios-lc-plan a { display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; margin: 0 -10px; border-radius: 10px; color: var(--ios-label); text-decoration: none; font-size: 16px; line-height: 1.35; }
-#ios-lcover .ios-lc-plan a:hover { background: var(--ios-fill2); }
-#ios-lcover .ios-lc-plan small { flex: 0 0 22px; font-size: 14px; font-weight: 800; color: var(--tc2); text-align: right; }
-html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
-#ios-lcover .ios-lc-plan .more { color: var(--ios-label3); font-size: 14px; padding: 4px 0 0 34px; }
-#ios-lcover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
-#ios-lcover .ios-lc-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--tc2); border: 0; border-radius: 12px; padding: 14px 22px; cursor: pointer; }
-#ios-lcover .ios-lc-go svg { width: 18px; height: 18px; }
-#ios-lcover .ios-lc-go:hover { filter: brightness(1.08); }
-#ios-lcover .ios-lc-go:active { opacity: .6; }
 #ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
-#ios-lcover .ios-cv-l, #ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-#ios-lcover .ios-cv-cap, #ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
-#ios-lcover h2, #ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
-#ios-lcover .ios-cv-date, #ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
-#ios-lcover .ios-cv-r, #ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-#ios-lcover h3, #ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
+#ios-cover .ios-cv-l { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 60%), linear-gradient(160deg, var(--tc2), color-mix(in srgb, var(--tc2) 62%, #000)); color: #fff; padding: clamp(28px, 6vh, 64px) clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+#ios-cover .ios-cv-cap { margin: 0; font-size: 17px; font-weight: 800; opacity: .92; letter-spacing: .01em; }
+#ios-cover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+#ios-cover .ios-cv-date { margin: 0; font-size: 17px; font-weight: 600; opacity: .88; }
+#ios-cover .ios-cv-r { background: var(--ios-card); color: var(--ios-label); padding: clamp(28px, 6vh, 64px) clamp(22px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#ios-cover h3 { margin: 0; font-family: var(--ios-font-display); font-size: 28px; font-weight: 800; color: var(--ios-label); }
 #ios-cover .ios-cv-r > p { margin: 0 0 4px; color: var(--ios-label2); font-size: 16px; line-height: 1.45; max-width: 440px; }
 #ios-who-form { display: grid; gap: 12px; max-width: 440px; }
 #ios-who-form label { display: grid; gap: 5px; }
@@ -1077,13 +1064,48 @@ html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
   #ios-cover .ios-cv-l { min-height: 42vh; min-height: 42dvh; }
   #ios-cover h2 { font-size: clamp(30px, 8.6vw, 44px); }
   #ios-cover .ios-cv-r { justify-content: flex-start; }
-  #ios-lcover { grid-template-columns: 1fr; min-height: 0; }
-  #ios-lcover .ios-cv-l { min-height: 62vh; min-height: 62dvh; }
-  #ios-lcover h2 { font-size: clamp(30px, 8.6vw, 44px); }
 }
 #ios-who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 10px 0 4px; font-family: var(--ios-font); font-size: 15px; color: var(--ios-label2); }
 #ios-who b { color: var(--ios-label); font-weight: 600; }
 #ios-who span { padding: 2px 10px; border-radius: 999px; background: var(--ios-fill); }
+
+/* ---------- dars boshidagi katta mavzu ekrani: qorong'i fon, katta belgi, har darsda boshqa nuqtali naqsh ---------- */
+#ios-lcover { --dot: color-mix(in srgb, var(--tc) 55%, transparent); position: relative; overflow: hidden; isolation: isolate; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; padding: 48px 6vw; box-sizing: border-box; color: #fff; font-family: var(--ios-font);
+  background: radial-gradient(circle at 78% 32%, color-mix(in srgb, var(--tc) 38%, transparent), transparent 46%), radial-gradient(circle at 10% 92%, color-mix(in srgb, var(--tc2) 34%, transparent), transparent 48%), #07090e; }
+#ios-lcover::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+#ios-lcover::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(7,9,14,.72) 0%, rgba(7,9,14,.2) 62%, rgba(7,9,14,0) 100%); }
+/* 0: tekis to'r, belgi atrofida yorishadi */
+#ios-lcover.ios-pat-0::before { background: radial-gradient(var(--dot) 1.2px, transparent 1.8px) 0 0 / var(--g) var(--g); -webkit-mask: radial-gradient(circle at 78% 45%, #000, transparent 72%); mask: radial-gradient(circle at 78% 45%, #000, transparent 72%); }
+/* 1: asalari uyasi (siljigan qatorlar) */
+#ios-lcover.ios-pat-1::before { background: radial-gradient(var(--dot) 1.3px, transparent 1.9px) 0 0 / var(--g) var(--g), radial-gradient(var(--dot) 1.3px, transparent 1.9px) calc(var(--g) / 2) calc(var(--g) / 2) / var(--g) var(--g); -webkit-mask: linear-gradient(100deg, transparent 15%, #000 85%); mask: linear-gradient(100deg, transparent 15%, #000 85%); }
+/* 2: qiya to'r */
+#ios-lcover.ios-pat-2::before { inset: -60%; transform: rotate(var(--ang)); background: radial-gradient(var(--dot) 1.4px, transparent 2px) 0 0 / var(--g) calc(var(--g) * 0.7); -webkit-mask: radial-gradient(circle at 60% 50%, #000 0, transparent 38%); mask: radial-gradient(circle at 60% 50%, #000 0, transparent 38%); }
+/* 3: halftone: o'ngga qarab nuqtalar kattalashadi */
+#ios-lcover.ios-pat-3::before { background: radial-gradient(var(--dot) 2.6px, transparent 3.2px) 0 0 / calc(var(--g) * 0.8) calc(var(--g) * 0.8); -webkit-mask: linear-gradient(90deg, transparent 20%, #000 95%); mask: linear-gradient(90deg, transparent 20%, #000 95%); }
+#ios-lcover.ios-pat-3::after { background: radial-gradient(color-mix(in srgb, var(--tc) 30%, transparent) 1px, transparent 1.5px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(7,9,14,.72) 0%, rgba(7,9,14,.2) 62%, rgba(7,9,14,0) 100%); }
+/* 4: siyrak katta nuqtalar, pastdan ko'tariladi */
+#ios-lcover.ios-pat-4::before { background: radial-gradient(var(--dot) 2.8px, transparent 3.4px) 0 0 / calc(var(--g) * 2.4) calc(var(--g) * 2.4); -webkit-mask: linear-gradient(0deg, #000, transparent 80%); mask: linear-gradient(0deg, #000, transparent 80%); }
+/* 5: nuqtali chiziqlar (qatorlar) */
+#ios-lcover.ios-pat-5::before { background: radial-gradient(var(--dot) 1.1px, transparent 1.6px) 0 0 / 7px calc(var(--g) * 1.6); -webkit-mask: linear-gradient(var(--ang), transparent 10%, #000 60%, transparent 100%); mask: linear-gradient(var(--ang), transparent 10%, #000 60%, transparent 100%); }
+/* 6: belgi atrofida halqa */
+#ios-lcover.ios-pat-6::before { background: radial-gradient(var(--dot) 1.2px, transparent 1.8px) 0 0 / 12px 12px; -webkit-mask: radial-gradient(circle at 78% 48%, transparent 14%, #000 26%, transparent 52%); mask: radial-gradient(circle at 78% 48%, transparent 14%, #000 26%, transparent 52%); }
+/* 7: mayda to'r ustida yirik nuqtalar */
+#ios-lcover.ios-pat-7::before { background: radial-gradient(var(--dot) 2.4px, transparent 3px) 0 0 / calc(var(--g) * 4) calc(var(--g) * 4), radial-gradient(color-mix(in srgb, var(--tc) 32%, transparent) 0.9px, transparent 1.4px) 0 0 / var(--g) var(--g); -webkit-mask: linear-gradient(180deg, #000, transparent 90%); mask: linear-gradient(180deg, #000, transparent 90%); }
+#ios-lcover .ios-lc-ic { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); width: min(38vw, 460px); height: auto; color: var(--tc); opacity: .6; z-index: -1; filter: drop-shadow(0 0 40px color-mix(in srgb, var(--tc) 45%, transparent)); }
+#ios-lcover .ios-lc-in { max-width: min(56vw, 760px); display: grid; gap: 18px; justify-items: start; }
+#ios-lcover h2 { margin: 0; font-family: var(--ios-font-display); font-size: clamp(36px, 5.6vw, 76px); font-weight: 900; line-height: 1.06; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+#ios-lcover .ios-lc-date { margin: 0; font-size: 18px; font-weight: 600; color: rgba(255,255,255,.75); }
+#ios-lcover .ios-lc-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: inherit; font-size: 17px; font-weight: 700; color: #06121b; background: var(--tc); border: 0; border-radius: 14px; padding: 14px 22px; cursor: pointer; box-shadow: 0 10px 30px color-mix(in srgb, var(--tc) 35%, transparent); }
+#ios-lcover .ios-lc-go svg { width: 18px; height: 18px; }
+#ios-lcover .ios-lc-go:hover { filter: brightness(1.08); }
+#ios-lcover .ios-lc-go:active { opacity: .6; }
+@media (max-width: 760px) {
+  #ios-lcover { align-items: flex-end; padding: 40px 22px 56px; }
+  #ios-lcover .ios-lc-ic { top: 12%; right: 50%; transform: translateX(50%); width: 62vw; opacity: .5; }
+  #ios-lcover .ios-lc-in { max-width: none; }
+  #ios-lcover h2 { font-size: clamp(32px, 9vw, 46px); }
+  #ios-lcover::after { background: linear-gradient(0deg, rgba(7,9,14,.85) 0%, rgba(7,9,14,.3) 55%, rgba(7,9,14,0) 100%); }
+}
 </style>
 <script>window.TAT_IOS = {"num": "10-dars testi", "title": "Tezkor klavishlar va sichqoncha", "back": "dars.html", "backLabel": "10-dars", "test": true};
 /* TAT darslari: iOS qatlami (rejim, navigatsiya paneli, katta sarlavha, bo'limlar varag'i).
@@ -1128,7 +1150,11 @@ html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
       document.querySelectorAll('#ios-lcover, #ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
       build();
     }
+    /* React (1-4-darslar) sahifani qayta chizganda muqova yo'qolishi mumkin: qaytadan qo'yamiz */
+    var nv = document.getElementById('ios-nav');
+    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nv);
   }
+  [600, 1500, 3000].forEach(function (t) { setTimeout(ensure, t); });
   function later() { if (!pending) pending = setTimeout(ensure, 30); }
   if (window.MutationObserver) {
     new MutationObserver(later).observe(d, { attributes: true, attributeFilter: ['data-theme', 'data-ios'], childList: true });
@@ -1282,7 +1308,7 @@ html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
-    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav, secs);
+    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -1373,18 +1399,46 @@ html[data-theme="dark"] #ios-lcover .ios-lc-plan small { color: var(--tc); }
     return (m && COLORS[+m[1]]) || ['#38bdf8', '#0369a1'];
   }
   function today() { var dt = new Date(); return dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil'; }
-  /* dars boshidagi katta mavzu ekrani ("Ikki qism"): eski #splash / #tat-topic-cover o'rniga.
-     Chapda dars rangida raqam, katta mavzu va sana; o'ngda dars rejasi va "Darsni boshlash" tugmasi. */
-  function lessonCover(nav, secs) {
-    var col = lessonColor();
-    var cv = el('section', { id: 'ios-lcover', 'aria-label': 'Dars mavzusi', style: '--tc:' + col[0] + ';--tc2:' + col[1] });
-    var plan = secs.length > 1
-      ? '<ol class="ios-lc-plan">' + secs.slice(0, 9).map(function (x) { return '<li><a href="#' + esc(x.id) + '"><small>' + esc(x.n) + '</small>' + esc(x.t) + '</a></li>'; }).join('') +
-        (secs.length > 9 ? '<li class="more">… yana ' + (secs.length - 9) + ' ta bo‘lim</li>' : '') + '</ol>'
-      : '<p>Mavzuni o‘rganishni boshlash uchun tugmani bosing yoki pastga suring.</p>';
-    cv.innerHTML = '<div class="ios-cv-l"><p class="ios-cv-cap">' + esc(C.num || '') + '</p><h2>' + esc(C.title || document.title) + '</h2>' +
-      '<p class="ios-cv-date">' + today() + '</p></div>' +
-      '<div class="ios-cv-r"><h3>' + (secs.length > 1 ? 'Dars rejasi' : 'Darsga xush kelibsiz') + '</h3>' + plan +
+  /* har dars mavzusining katta belgisi (chiziqli, lucide uslubida, viewBox 24) */
+  var ICONS = {
+    1: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+    2: '<rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4M14 10h4M6 14h2v6M14 4h2v6"/>',
+    3: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    4: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/>',
+    5: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    6: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    7: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/>',
+    8: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    9: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    10: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
+    11: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    12: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    13: '<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
+    14: '<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+    15: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3M9 11.2h5.7"/>',
+    16: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    17: '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
+    18: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    19: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    20: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
+    21: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/>',
+    22: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5M8 12V9M12 12V7M16 12v-2"/>',
+    23: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/><path d="m10 6.5 4 2.5-4 2.5z"/>',
+    24: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    25: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+    office: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/>'
+  };
+  /* dars boshidagi katta mavzu ekrani: eski #splash / #tat-topic-cover o'rniga.
+     Qorong'i fon, chapda katta mavzu, sana va "Darsni boshlash"; o'ngda mavzuning katta belgisi.
+     Nuqtali naqsh har darsda boshqacha: 8 xil naqsh, oraliq va yo'nalish dars raqamidan olinadi. */
+  function lessonCover(nav) {
+    var col = lessonColor(), m = String(C.num || '').match(/^(\d+)/), n = m ? +m[1] : 0;
+    var icon = ICONS[C.icon] || ICONS[n] || '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>';
+    var gap = 14 + (n * 7) % 16, ang = (n * 37) % 180;
+    var cv = el('section', { id: 'ios-lcover', 'class': 'ios-pat-' + (n % 8), 'aria-label': 'Dars mavzusi',
+      style: '--tc:' + col[0] + ';--tc2:' + col[1] + ';--g:' + gap + 'px;--ang:' + ang + 'deg' });
+    cv.innerHTML = '<svg class="ios-lc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>' +
+      '<div class="ios-lc-in"><h2>' + esc(C.title || document.title) + '</h2><p class="ios-lc-date">' + today() + '</p>' +
       '<button type="button" class="ios-lc-go">Darsni boshlash<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button></div>';
     cv.querySelector('.ios-lc-go').addEventListener('click', function () { window.scrollTo({ top: cv.offsetTop + cv.offsetHeight, behavior: 'smooth' }); });
     nav.parentNode.insertBefore(cv, nav);

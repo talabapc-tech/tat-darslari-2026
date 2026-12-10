@@ -40,7 +40,11 @@
       document.querySelectorAll('#ios-lcover, #ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
       build();
     }
+    /* React (1-4-darslar) sahifani qayta chizganda muqova yo'qolishi mumkin: qaytadan qo'yamiz */
+    var nv = document.getElementById('ios-nav');
+    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nv);
   }
+  [600, 1500, 3000].forEach(function (t) { setTimeout(ensure, t); });
   function later() { if (!pending) pending = setTimeout(ensure, 30); }
   if (window.MutationObserver) {
     new MutationObserver(later).observe(d, { attributes: true, attributeFilter: ['data-theme', 'data-ios'], childList: true });
@@ -194,7 +198,7 @@
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
-    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav, secs);
+    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -285,18 +289,46 @@
     return (m && COLORS[+m[1]]) || ['#38bdf8', '#0369a1'];
   }
   function today() { var dt = new Date(); return dt.getDate() + '-' + OY[dt.getMonth()] + ', ' + dt.getFullYear() + '-yil'; }
-  /* dars boshidagi katta mavzu ekrani ("Ikki qism"): eski #splash / #tat-topic-cover o'rniga.
-     Chapda dars rangida raqam, katta mavzu va sana; o'ngda dars rejasi va "Darsni boshlash" tugmasi. */
-  function lessonCover(nav, secs) {
-    var col = lessonColor();
-    var cv = el('section', { id: 'ios-lcover', 'aria-label': 'Dars mavzusi', style: '--tc:' + col[0] + ';--tc2:' + col[1] });
-    var plan = secs.length > 1
-      ? '<ol class="ios-lc-plan">' + secs.slice(0, 9).map(function (x) { return '<li><a href="#' + esc(x.id) + '"><small>' + esc(x.n) + '</small>' + esc(x.t) + '</a></li>'; }).join('') +
-        (secs.length > 9 ? '<li class="more">… yana ' + (secs.length - 9) + ' ta bo‘lim</li>' : '') + '</ol>'
-      : '<p>Mavzuni o‘rganishni boshlash uchun tugmani bosing yoki pastga suring.</p>';
-    cv.innerHTML = '<div class="ios-cv-l"><p class="ios-cv-cap">' + esc(C.num || '') + '</p><h2>' + esc(C.title || document.title) + '</h2>' +
-      '<p class="ios-cv-date">' + today() + '</p></div>' +
-      '<div class="ios-cv-r"><h3>' + (secs.length > 1 ? 'Dars rejasi' : 'Darsga xush kelibsiz') + '</h3>' + plan +
+  /* har dars mavzusining katta belgisi (chiziqli, lucide uslubida, viewBox 24) */
+  var ICONS = {
+    1: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+    2: '<rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4M14 10h4M6 14h2v6M14 4h2v6"/>',
+    3: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    4: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/>',
+    5: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    6: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    7: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/>',
+    8: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    9: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    10: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
+    11: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    12: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    13: '<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
+    14: '<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+    15: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3M9 11.2h5.7"/>',
+    16: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    17: '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
+    18: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    19: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    20: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
+    21: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/>',
+    22: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5M8 12V9M12 12V7M16 12v-2"/>',
+    23: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/><path d="m10 6.5 4 2.5-4 2.5z"/>',
+    24: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    25: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+    office: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/>'
+  };
+  /* dars boshidagi katta mavzu ekrani: eski #splash / #tat-topic-cover o'rniga.
+     Qorong'i fon, chapda katta mavzu, sana va "Darsni boshlash"; o'ngda mavzuning katta belgisi.
+     Nuqtali naqsh har darsda boshqacha: 8 xil naqsh, oraliq va yo'nalish dars raqamidan olinadi. */
+  function lessonCover(nav) {
+    var col = lessonColor(), m = String(C.num || '').match(/^(\d+)/), n = m ? +m[1] : 0;
+    var icon = ICONS[C.icon] || ICONS[n] || '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>';
+    var gap = 14 + (n * 7) % 16, ang = (n * 37) % 180;
+    var cv = el('section', { id: 'ios-lcover', 'class': 'ios-pat-' + (n % 8), 'aria-label': 'Dars mavzusi',
+      style: '--tc:' + col[0] + ';--tc2:' + col[1] + ';--g:' + gap + 'px;--ang:' + ang + 'deg' });
+    cv.innerHTML = '<svg class="ios-lc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>' +
+      '<div class="ios-lc-in"><h2>' + esc(C.title || document.title) + '</h2><p class="ios-lc-date">' + today() + '</p>' +
       '<button type="button" class="ios-lc-go">Darsni boshlash<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button></div>';
     cv.querySelector('.ios-lc-go').addEventListener('click', function () { window.scrollTo({ top: cv.offsetTop + cv.offsetHeight, behavior: 'smooth' }); });
     nav.parentNode.insertBefore(cv, nav);

@@ -31,7 +31,7 @@ PAGES = {
     "6. Windows operatsion tizimi/test.html": ("6-dars testi", "Windows operatsion tizimi", {"back": "dars.html", "backLabel": "6-dars", "test": True}),
     "7. Fayllar va arxivlash/dars.html": ("7-dars", "Fayllar, papkalar va arxivlash", {}),
     "7. Fayllar va arxivlash/test.html": ("7-dars testi", "Fayllar, papkalar va arxivlash", {"back": "dars.html", "backLabel": "7-dars", "test": True}),
-    "8. MS Office va Word/office.html": ("8-dars", "Microsoft Office dasturlari", {"test": "#sec-quiz"}),
+    "8. MS Office va Word/office.html": ("8-dars", "Microsoft Office dasturlari", {"test": "#sec-quiz", "icon": "office"}),
     "8. MS Office va Word/dars.html": ("8-dars", "Word matn muharriri bilan tanishuv", {"color": ["#60a5fa", "#1d4ed8"]}),
     "9. Matn kiritish va rasmiy hujjatlar/dars.html": ("9-dars", "Word’da matn kiritish va rasmiy hujjat talablari", {}),
     "10. MS Word tezkor tugmalari va sichqoncha amallari/dars.html": ("10-dars", "Word: tezkor klavishlar va sichqoncha amallari", {}),
